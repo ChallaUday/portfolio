@@ -19,29 +19,33 @@ export function CalloutBanner({ settings }) {
   };
 
   return (
-    <section className="py-16 border-t border-[var(--border)]">
+    <section className="py-16">
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <Reveal>
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-            <div className="space-y-3 max-w-xl">
+          <div className="rounded-3xl bg-slate-900 dark:bg-slate-800/80 text-white p-8 sm:p-12 shadow-2xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 relative overflow-hidden">
+            <div
+              className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl opacity-35"
+              style={{ background: 'var(--accent)' }}
+            />
+            <div className="space-y-3 max-w-xl relative z-10">
               {settings.openToWork && (
-                <span className="inline-flex items-center gap-2 font-mono-code text-[11px] uppercase tracking-wider text-emerald-500 dark:text-emerald-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span className="inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-wider text-emerald-300">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
                   {settings.openToWorkText || 'Available for opportunities'}
                 </span>
               )}
-              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text)]">
-                Let&apos;s build something dependable together.
+              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">
+                Let&apos;s build something great together.
               </h2>
-              <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
-                Looking for a developer to join your team, ship a product, or clean up a frontend/backend architecture? Reach out directly.
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Open to full-time roles, freelance builds, and technical collaborations.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-3 shrink-0 relative z-10">
               <a
                 href="#contact"
-                className="px-5 py-2.5 rounded-lg bg-[var(--text)] text-[var(--bg)] text-sm font-medium inline-flex items-center gap-2 hover:opacity-90 transition-opacity"
+                className="px-6 py-3 rounded-xl accent-bg text-white text-sm font-semibold inline-flex items-center gap-2 shadow-lg hover:opacity-95 transition-opacity"
               >
                 Send a message
                 <ArrowUpRight className="w-4 h-4" />
@@ -50,10 +54,10 @@ export function CalloutBanner({ settings }) {
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="px-4 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] text-sm font-mono-code inline-flex items-center gap-2 hover:border-[var(--border-hover)] transition-colors"
+                  className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-sm font-mono-code inline-flex items-center gap-2 transition-colors"
                 >
-                  {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-[var(--text-soft)]" />}
-                  {copied ? 'Copied' : 'Copy email'}
+                  {copied ? <Check className="w-4 h-4 text-emerald-300" /> : <Copy className="w-4 h-4" />}
+                  {copied ? 'Copied!' : 'Copy email'}
                 </button>
               )}
             </div>

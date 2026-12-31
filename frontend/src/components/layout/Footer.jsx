@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUp, ArrowUpRight, Check, Copy, MapPin } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Check, Copy, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { DynamicIcon } from '../../lib/icons';
@@ -22,13 +22,13 @@ export function Footer({ settings, socials = [], sections = [] }) {
   };
 
   return (
-    <footer className="border-t border-[var(--border)] bg-[var(--bg-elevated)]/50">
+    <footer className="border-t border-[var(--border)] bg-[var(--bg-elevated)]/70">
       <div className="max-w-6xl mx-auto px-5 sm:px-6 py-14 grid md:grid-cols-12 gap-10">
         {/* Column 1: Brand & Status */}
         <div className="md:col-span-5 space-y-4">
           <div className="flex items-center gap-2.5">
             <span className="w-8 h-8 rounded-md border border-[var(--border)] bg-[var(--bg)] font-mono-code font-semibold text-xs flex items-center justify-center">
-              {settings.initials || 'YN'}
+              {settings.initials || 'CU'}
             </span>
             <span className="font-heading font-semibold text-base tracking-tight">{settings.fullName}</span>
           </div>
@@ -39,8 +39,8 @@ export function Footer({ settings, socials = [], sections = [] }) {
 
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono-code text-[var(--text-soft)]">
             {settings.openToWork && (
-              <span className="inline-flex items-center gap-1.5 text-emerald-500 dark:text-emerald-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                 {settings.openToWorkText || 'Open to work'}
               </span>
             )}
@@ -93,7 +93,7 @@ export function Footer({ settings, socials = [], sections = [] }) {
               </ul>
             ) : (
               <p className="text-xs text-[var(--text-soft)] leading-relaxed">
-                Add GitHub, LinkedIn &amp; X links in{' '}
+                Add links in{' '}
                 <Link to="/admin/socials" className="accent-text hover:underline">
                   /admin/socials
                 </Link>
@@ -102,8 +102,8 @@ export function Footer({ settings, socials = [], sections = [] }) {
           </div>
         </div>
 
-        {/* Column 3: Direct Contact & Terminal Touch */}
-        <div className="md:col-span-3 space-y-4">
+        {/* Column 3: Direct Contact */}
+        <div className="md:col-span-3 space-y-3">
           <p className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--text-soft)]">
             Direct Contact
           </p>
@@ -117,16 +117,22 @@ export function Footer({ settings, socials = [], sections = [] }) {
                 {settings.email}
               </span>
               {copied ? (
-                <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
               ) : (
                 <Copy className="w-3.5 h-3.5 text-[var(--text-soft)] shrink-0" />
               )}
             </button>
           )}
 
-          <div className="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--bg)] font-mono-code text-[11px] text-[var(--text-soft)] truncate">
-            <span className="accent-text">$</span> curl -I /api/health
-          </div>
+          {settings.phone && (
+            <a
+              href={`tel:${settings.phone.replace(/\s+/g, '')}`}
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] flex items-center gap-2 text-xs font-mono-code text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--border-hover)] transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5 accent-text shrink-0" />
+              <span>{settings.phone}</span>
+            </a>
+          )}
 
           <button
             onClick={scrollTop}
@@ -139,16 +145,13 @@ export function Footer({ settings, socials = [], sections = [] }) {
         </div>
       </div>
 
-      {/* Bottom copyright bar */}
+      {/* Clean copyright bar */}
       <div className="border-t border-[var(--border)]">
         <div className="max-w-6xl mx-auto px-5 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--text-soft)]">
           <p>© {new Date().getFullYear()} {settings.fullName}. {settings.footerText}</p>
-          <div className="flex items-center gap-4 font-mono-code text-[11px]">
-            <span>React · Tailwind · Node.js</span>
-            <Link to="/admin" className="hover:text-[var(--accent)] transition-colors">
-              /admin
-            </Link>
-          </div>
+          <Link to="/admin" className="font-mono-code text-[11px] hover:text-[var(--accent)] transition-colors">
+            Admin
+          </Link>
         </div>
       </div>
     </footer>
