@@ -54,14 +54,13 @@ export function Navbar({ initials, fullName, sections, onOpenCommand }) {
                 <a
                   key={sec.id}
                   href={`#${sec.id}`}
-                  className={`relative px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors ${
-                    active ? 'text-[var(--text)]' : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+                  className={`px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors ${
+                    active
+                      ? 'bg-[rgba(var(--accent-rgb)/0.1)] accent-text'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-black/5 dark:hover:bg-white/5'
                   }`}
                 >
                   {sec.label}
-                  {active && (
-                    <span className="absolute inset-x-3 -bottom-[17px] h-[1.5px] accent-bg rounded-full" />
-                  )}
                 </a>
               );
             })}

@@ -92,7 +92,8 @@ async function main() {
     data: [
       { platform: 'GitHub', label: 'github.com/ChallaUday', url: 'https://github.com/ChallaUday', icon: 'Github', sortOrder: 0 },
       { platform: 'LinkedIn', label: 'in/challaudaykiran', url: 'https://www.linkedin.com/in/challaudaykiran', icon: 'Linkedin', sortOrder: 1 },
-      { platform: 'Email', label: 'udaychalla03@gmail.com', url: 'mailto:udaychalla03@gmail.com', icon: 'Mail', sortOrder: 2 },
+      { platform: 'Medium', label: '@udaychalla03', url: 'https://medium.com/@udaychalla03', icon: 'BookOpen', sortOrder: 2 },
+      { platform: 'Email', label: 'udaychalla03@gmail.com', url: 'mailto:udaychalla03@gmail.com', icon: 'Mail', sortOrder: 3 },
     ],
   });
 
@@ -193,6 +194,7 @@ async function main() {
         myRole:
           'Designed and developed the full-stack application using Java Spring Boot, Spring Security, Hibernate, MySQL, REST APIs, Maven, and React.js.',
         techStackJson: JSON.stringify(['Java', 'Spring Boot', 'Spring Security', 'React.js', 'MySQL', 'Hibernate', 'REST APIs', 'Maven']),
+        thumbnailUrl: '/projects/parking-system.jpg',
         featured: true,
         sortOrder: 0,
       },
@@ -209,6 +211,7 @@ async function main() {
         myRole:
           'Built the Spring Boot backend, MySQL/Hibernate data layer, responsive HTML/CSS/JavaScript UI, and verified API endpoints with Postman.',
         techStackJson: JSON.stringify(['Java', 'Spring Boot', 'MySQL', 'Hibernate', 'Postman', 'HTML5', 'CSS3', 'JavaScript', 'Git']),
+        thumbnailUrl: '/projects/placement-system.jpg',
         featured: true,
         sortOrder: 1,
       },
@@ -225,6 +228,7 @@ async function main() {
         myRole:
           'Built the image classification pipeline using TensorFlow, Keras, OpenCV, NumPy, and Pandas, and exposed predictions and recommendations via Flask REST APIs.',
         techStackJson: JSON.stringify(['Python', 'TensorFlow', 'Keras', 'CNN', 'OpenCV', 'NumPy', 'Pandas', 'Flask', 'REST APIs']),
+        thumbnailUrl: '/projects/smart-farming.jpg',
         featured: true,
         sortOrder: 2,
       },

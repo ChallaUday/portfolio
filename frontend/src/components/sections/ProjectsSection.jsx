@@ -5,16 +5,22 @@ import { Reveal, SectionHeader } from '../effects/Reveal';
 
 function ProjectCard({ project }) {
   return (
-    <article className="group rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] overflow-hidden flex flex-col h-full transition-all duration-200 hover:border-[var(--border-hover)] hover:-translate-y-0.5">
-      <Link to={`/projects/${project.slug}`} className="block relative aspect-[16/10] overflow-hidden bg-[var(--bg)] border-b border-[var(--border)]">
+    <article className="group rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] overflow-hidden flex flex-col h-full min-w-0 shadow-sm transition-all duration-200 hover:border-[var(--accent)]/40 hover:shadow-lg hover:-translate-y-0.5">
+      {/* 16:9 responsive frame matches generated images cleanly on all devices */}
+      <Link
+        to={`/projects/${project.slug}`}
+        className="block relative w-full aspect-video overflow-hidden bg-slate-100 dark:bg-slate-800 border-b border-[var(--border)]"
+      >
         {project.thumbnailUrl ? (
           <img
             src={project.thumbnailUrl}
             alt={project.title}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center bg-grid-pattern">
+          <div className="w-full h-full flex items-center justify-center bg-grid-pattern px-4 text-center">
             <span className="font-mono-code text-xs uppercase tracking-widest text-[var(--text-soft)]">
               {project.title}
             </span>
@@ -22,21 +28,21 @@ function ProjectCard({ project }) {
         )}
       </Link>
 
-      <div className="p-5 sm:p-6 flex-1 flex flex-col">
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--text-soft)]">
+      <div className="p-4 sm:p-6 flex-1 flex flex-col min-w-0">
+        <div className="flex items-center justify-between gap-2 mb-2.5">
+          <span className="font-mono-code text-[11px] uppercase tracking-wider accent-text font-medium truncate">
             {project.category}
           </span>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1 shrink-0">
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="p-1.5 rounded-md text-[var(--text-soft)] hover:text-[var(--text)] hover:bg-white/5 transition-colors"
+                className="p-1.5 rounded-md text-[var(--text-soft)] hover:text-[var(--text)] hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                 aria-label="GitHub Repository"
               >
-                <Github className="w-3.5 h-3.5" />
+                <Github className="w-4 h-4" />
               </a>
             )}
             {project.liveUrl && (
@@ -44,34 +50,47 @@ function ProjectCard({ project }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="p-1.5 rounded-md text-[var(--text-soft)] hover:text-[var(--text)] hover:bg-white/5 transition-colors"
+                className="p-1.5 rounded-md text-[var(--text-soft)] hover:text-[var(--text)] hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                 aria-label="Live Demo"
               >
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="w-4 h-4" />
               </a>
             )}
           </div>
         </div>
 
         <Link to={`/projects/${project.slug}`}>
-          <h3 className="text-lg font-semibold tracking-tight group-hover:text-[var(--accent)] transition-colors">
+          <h3 className="text-base sm:text-lg font-semibold tracking-tight leading-snug group-hover:text-[var(--accent)] transition-colors">
             {project.title}
           </h3>
         </Link>
 
-        <p className="text-sm text-[var(--text-muted)] mt-2 leading-relaxed line-clamp-2 flex-1">
+        <p className="text-sm text-[var(--text-muted)] mt-2 leading-relaxed line-clamp-3 flex-1">
           {project.shortDesc}
         </p>
 
         {project.techStack && project.techStack.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-[var(--border)]">
+          <div className="flex flex-wrap gap-1.5 mt-4">
             {project.techStack.slice(0, 4).map((tech) => (
-              <span key={tech} className="font-mono-code text-[11px] text-[var(--text-soft)]">
+              <span
+                key={tech}
+                className="font-mono-code text-[10.5px] px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)]"
+              >
                 {tech}
               </span>
             ))}
           </div>
         )}
+
+        <div className="mt-4 pt-3.5 border-t border-[var(--border)] flex items-center justify-between">
+          <Link
+            to={`/projects/${project.slug}`}
+            className="text-xs font-semibold accent-text hover:underline inline-flex items-center gap-1"
+          >
+            View Case Study
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
       </div>
     </article>
   );
@@ -85,8 +104,8 @@ export function ProjectsSection({ projects }) {
   const visible = filter === 'All' ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <section id="projects" className="py-24 border-t border-[var(--border)]">
-      <div className="max-w-6xl mx-auto px-5 sm:px-6">
+    <section id="projects" className="py-16 sm:py-24 border-t border-[var(--border)]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal>
           <SectionHeader
             eyebrow="04 // Selected Work"
@@ -96,15 +115,15 @@ export function ProjectsSection({ projects }) {
         </Reveal>
 
         {categories.length > 2 && (
-          <div className="flex flex-wrap gap-1.5 mb-8">
+          <div className="flex flex-wrap gap-2 mb-8">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`px-3.5 py-1.5 rounded-md font-mono-code text-xs transition-colors border ${
+                className={`px-3.5 py-1.5 rounded-lg font-mono-code text-xs transition-colors border ${
                   filter === cat
-                    ? 'bg-[var(--text)] text-[var(--bg)] border-transparent font-medium'
-                    : 'border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--border-hover)]'
+                    ? 'accent-bg text-white border-transparent font-medium shadow-sm'
+                    : 'bg-[var(--bg-elevated)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--border-hover)]'
                 }`}
               >
                 {cat}
@@ -113,9 +132,9 @@ export function ProjectsSection({ projects }) {
           </div>
         )}
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {visible.map((project, idx) => (
-            <Reveal key={project.id} delay={idx * 0.04} className="h-full">
+            <Reveal key={project.id} delay={idx * 0.04} className="h-full min-w-0">
               <ProjectCard project={project} />
             </Reveal>
           ))}
