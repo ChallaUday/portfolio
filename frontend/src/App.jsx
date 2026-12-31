@@ -28,9 +28,9 @@ const queryClient = new QueryClient({
 export function App() {
     return (<QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <AuthProvider>
-          <MotionConfig reducedMotion="user">
-            <BrowserRouter>
+        <MotionConfig reducedMotion="user">
+          <BrowserRouter>
+            <AuthProvider>
               <Routes>
                 {/* Public routes */}
                 <Route path="/" element={<HomePage />}/>
@@ -62,10 +62,10 @@ export function App() {
 
                 <Route path="*" element={<Navigate to="/" replace/>}/>
               </Routes>
-            </BrowserRouter>
-            <Toaster position="bottom-right" richColors theme="dark"/>
-          </MotionConfig>
-        </AuthProvider>
+            </AuthProvider>
+          </BrowserRouter>
+          <Toaster position="bottom-right" richColors theme="dark"/>
+        </MotionConfig>
       </ThemeProvider>
     </QueryClientProvider>);
 }
