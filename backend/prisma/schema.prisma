@@ -1,0 +1,222 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model SiteSettings {
+  id                String    @id @default("singleton")
+  fullName          String    @default("[YOUR NAME]")
+  initials          String    @default("YN")
+  rolesJson         String    @default("[\"[YOUR ROLE]\",\"Full Stack Developer\",\"Problem Solver\"]")
+  heroTagline       String    @default("[Short headline describing what you build and the value you bring.]")
+  aboutTitle        String    @default("About Me")
+  aboutStory        String    @default("[Write your story here in /admin. Share how you started, what you enjoy building, and your goal.]")
+  photoUrl          String    @default("")
+  aboutPhotoUrl     String    @default("")
+  location          String    @default("[CITY, COUNTRY]")
+  mapEmbedUrl       String    @default("")
+  email             String    @default("[YOUR_EMAIL@EXAMPLE.COM]")
+  phone             String    @default("")
+  openToWork        Boolean   @default(true)
+  openToWorkText    String    @default("Open to work")
+  resumeUrl         String    @default("")
+  resumeUpdatedAt   DateTime?
+  githubUsername    String    @default("")
+  heroCtaPrimary    String    @default("View Projects")
+  heroCtaSecondary  String    @default("Download Resume")
+  quickFactsJson    String    @default("[{\"label\":\"Experience\",\"value\":\"1 Year\"},{\"label\":\"Location\",\"value\":\"[CITY]\"},{\"label\":\"Goal\",\"value\":\"[Job Switch / Freelancing]\"}]")
+  countersJson      String    @default("[{\"label\":\"Years Experience\",\"value\":1,\"suffix\":\"+\"}]")
+  accentColor       String    @default("#06b6d4")
+  fontHeading       String    @default("Space Grotesk")
+  fontBody          String    @default("Inter")
+  animationsEnabled Boolean   @default(true)
+  seoTitle          String    @default("[YOUR NAME] — Portfolio")
+  seoDescription    String    @default("Personal portfolio showcasing projects, skills, experience, and writing.")
+  ogImageUrl        String    @default("")
+  footerText        String    @default("Built with React, Node.js, and care.")
+  updatedAt         DateTime  @updatedAt
+}
+
+model SocialLink {
+  id        String   @id @default(cuid())
+  platform  String
+  label     String
+  url       String
+  icon      String   @default("Globe")
+  sortOrder Int      @default(0)
+  isVisible Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SkillCategory {
+  id        String      @id @default(cuid())
+  name      String
+  icon      String      @default("Code2")
+  sortOrder Int         @default(0)
+  isVisible Boolean     @default(true)
+  items     SkillItem[]
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+}
+
+model SkillItem {
+  id         String        @id @default(cuid())
+  categoryId String
+  category   SkillCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  name       String
+  icon       String        @default("Sparkles")
+  sortOrder  Int           @default(0)
+  isVisible  Boolean       @default(true)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+}
+
+model Experience {
+  id             String   @id @default(cuid())
+  role           String
+  company        String
+  location       String   @default("")
+  startDate      String
+  endDate        String   @default("")
+  isCurrent      Boolean  @default(false)
+  description    String   @default("")
+  highlightsJson String   @default("[]")
+  sortOrder      Int      @default(0)
+  isVisible      Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Project {
+  id              String   @id @default(cuid())
+  title           String
+  slug            String   @unique
+  category        String   @default("Web App")
+  shortDesc       String
+  problem         String   @default("")
+  solution        String   @default("")
+  myRole          String   @default("")
+  techStackJson   String   @default("[]")
+  thumbnailUrl    String   @default("")
+  screenshotsJson String   @default("[]")
+  githubUrl       String   @default("")
+  liveUrl         String   @default("")
+  featured        Boolean  @default(false)
+  sortOrder       Int      @default(0)
+  isVisible       Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  icon        String   @default("Layers")
+  sortOrder   Int      @default(0)
+  isVisible   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Education {
+  id          String   @id @default(cuid())
+  degree      String
+  institution String
+  location    String   @default("")
+  startDate   String
+  endDate     String   @default("")
+  grade       String   @default("")
+  description String   @default("")
+  sortOrder   Int      @default(0)
+  isVisible   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Certification {
+  id            String   @id @default(cuid())
+  title         String
+  issuer        String
+  issueDate     String   @default("")
+  credentialUrl String   @default("")
+  imageUrl      String   @default("")
+  sortOrder     Int      @default(0)
+  isVisible     Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Achievement {
+  id           String   @id @default(cuid())
+  title        String
+  organization String   @default("")
+  date         String   @default("")
+  description  String   @default("")
+  sortOrder    Int      @default(0)
+  isVisible    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  role      String   @default("")
+  company   String   @default("")
+  avatarUrl String   @default("")
+  quote     String
+  sortOrder Int      @default(0)
+  isVisible Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model BlogPost {
+  id            String    @id @default(cuid())
+  title         String
+  slug          String    @unique
+  excerpt       String    @default("")
+  contentMd     String    @default("")
+  coverImageUrl String    @default("")
+  tagsJson      String    @default("[]")
+  status        String    @default("DRAFT")
+  publishedAt   DateTime?
+  sortOrder     Int       @default(0)
+  isVisible     Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String   @default("")
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  type      String
+  path      String   @default("/")
+  ipHash    String   @default("")
+  createdAt DateTime @default(now())
+}
