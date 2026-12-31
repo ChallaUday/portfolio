@@ -23,6 +23,8 @@ import { TestimonialsSection } from '../components/sections/TestimonialsSection'
 import { BlogSection } from '../components/sections/BlogSection';
 import { GitHubActivitySection } from '../components/sections/GitHubActivitySection';
 import { ResumeSection } from '../components/sections/ResumeSection';
+import { ProcessSection } from '../components/sections/ProcessSection';
+import { CalloutBanner } from '../components/sections/CalloutBanner';
 import { ContactSection } from '../components/sections/ContactSection';
 export function HomePage() {
     const [commandOpen, setCommandOpen] = useState(false);
@@ -80,6 +82,7 @@ export function HomePage() {
             list.push({ id: 'github', label: 'GitHub' });
         if (data.settings.resumeUrl)
             list.push({ id: 'resume', label: 'Resume' });
+        list.push({ id: 'process', label: 'Process' });
         list.push({ id: 'contact', label: 'Contact' });
         return list;
     }, [data]);
@@ -122,9 +125,11 @@ export function HomePage() {
         <BlogSection posts={data.blogs}/>
         <GitHubActivitySection username={data.settings.githubUsername}/>
         <ResumeSection settings={data.settings}/>
+        <ProcessSection />
+        <CalloutBanner settings={data.settings}/>
         <ContactSection settings={data.settings} socials={data.socials}/>
       </main>
 
-      <Footer settings={data.settings} socials={data.socials}/>
+      <Footer settings={data.settings} socials={data.socials} sections={sections}/>
     </div>);
 }
