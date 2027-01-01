@@ -1,13 +1,21 @@
 const crypto = require('crypto');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const multer = require('multer');
 const { AppError } = require('./errorHandler');
 
-const UPLOADS_DIR = path.resolve(__dirname, '../../uploads');
+// Vercel serverless filesystem is read-only outside /tmp
+const UPLOADS_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'portfolio-uploads')
+  : path.resolve(__dirname, '../../uploads');
 
-if (!fs.existsSync(UPLOADS_DIR)) {
-  fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+try {
+  if (!fs.existsSync(UPLOADS_DIR)) {
+    fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+  }
+} catch (err) {
+  console.warn('Uploads directory init skipped:', err.message);
 }
 
 const ALLOWED_MIME = new Set([
