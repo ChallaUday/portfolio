@@ -43,7 +43,7 @@ export function HeroSection({ settings, socials, hasProjects }) {
   return (
     <section
       id="hero"
-      className="pt-24 pb-14 sm:pt-28 sm:pb-16 lg:min-h-[calc(100vh-1rem)] lg:py-20 flex items-center"
+      className="pt-20 pb-12 sm:pt-24 sm:pb-16 lg:min-h-[calc(100vh-1rem)] lg:py-20 flex items-center"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 w-full grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <motion.div

@@ -42,7 +42,7 @@ export function Navbar({ initials, fullName, sections, onOpenCommand }) {
             <span className="w-7 h-7 rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] font-mono-code font-semibold text-xs flex items-center justify-center group-hover:border-[var(--accent)] group-hover:text-[var(--accent)] transition-colors">
               {initials || 'YN'}
             </span>
-            <span className="font-heading font-semibold text-sm tracking-tight hidden sm:inline truncate max-w-[170px]">
+            <span className="font-heading font-semibold text-sm tracking-tight truncate max-w-[190px] sm:max-w-[200px]">
               {fullName}
             </span>
           </a>

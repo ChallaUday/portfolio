@@ -31,7 +31,8 @@ async function main() {
       heroCtaSecondary: 'Download Resume',
       quickFactsJson: JSON.stringify([
         { label: 'Experience', value: '1 Year' },
-        { label: 'Current Role', value: 'Sivion Global Technologies' },
+        { label: 'Current Role', value: 'Software Engineer' },
+        { label: 'Company', value: 'Sivion Global Technologies' },
         { label: 'Location', value: 'Hyderabad, India' },
         { label: 'Education', value: 'B.Tech (IoT) · 8.18 CGPA' },
       ]),
