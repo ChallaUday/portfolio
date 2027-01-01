@@ -37,6 +37,10 @@ app.use('/api', apiLimiter);
 
 app.use('/uploads', express.static(UPLOADS_DIR));
 
+app.get('/', (_req, res) => {
+  res.json({ status: 'ok', service: 'Portfolio API', health: '/api/health' });
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
