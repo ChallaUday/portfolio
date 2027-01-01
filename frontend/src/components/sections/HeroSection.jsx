@@ -10,25 +10,29 @@ function useTypingEffect(words) {
   const [sub, setSub] = useState('');
   const [deleting, setDeleting] = useState(false);
 
+  const key = safeWords.join('|');
+
   useEffect(() => {
     const current = safeWords[index % safeWords.length];
-    const timeout = setTimeout(
-      () => {
-        if (!deleting) {
-          setSub(current.slice(0, sub.length + 1));
-          if (sub.length + 1 === current.length) setTimeout(() => setDeleting(true), 1600);
-        } else {
-          setSub(current.slice(0, sub.length - 1));
-          if (sub.length === 0) {
-            setDeleting(false);
-            setIndex((i) => (i + 1) % safeWords.length);
-          }
-        }
-      },
-      deleting ? 40 : 75
-    );
-    return () => clearTimeout(timeout);
-  }, [sub, deleting, index, safeWords.join('|')]);
+    let delay = deleting ? 40 : 75;
+    let timer;
+
+    if (!deleting && sub === current) {
+      delay = 1600;
+      timer = setTimeout(() => setDeleting(true), delay);
+    } else if (!deleting) {
+      timer = setTimeout(() => setSub(current.slice(0, sub.length + 1)), delay);
+    } else if (sub.length > 0) {
+      timer = setTimeout(() => setSub(current.slice(0, sub.length - 1)), delay);
+    } else {
+      timer = setTimeout(() => {
+        setDeleting(false);
+        setIndex((i) => (i + 1) % safeWords.length);
+      }, 280);
+    }
+
+    return () => clearTimeout(timer);
+  }, [sub, deleting, index, key]);
 
   return sub;
 }
